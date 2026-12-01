@@ -38,7 +38,16 @@ void checkE(const double e);
  * @param h Шаг табулирования
  */
 void checkH(const double a, const double b, const double h);
- 
+
+/**
+ * @brief Проверяет корректность 
+ * @param a Начало интервала
+ * @param b Конец интервала
+ * @param h Шаг табулирования
+ * @param e значение точности
+ */
+void ABH(const double a, const double b, const double h, const double e);
+
 int main()
 {
     printf("Введите a: \n");
@@ -57,15 +66,7 @@ int main()
     checkH(a, b, h);
  
     printf("|    x    |  y=3**x |   Sum   |\n");
- 
-    for (double x = a; x <= b + DBL_EPSILON; x += h)
-    {
-        double y = pow(3.0, x);
-        double s = sumE(e, x);
- 
-        printf("| %7.4lf | %7.4lf | %7.4lf |\n", x, y, s);
-    }
- 
+    ABH(a,b,h,e);
     return 0;
 }
  
@@ -74,7 +75,7 @@ double sumE(const double e, const double x)
     double a = 1.0;
     double result = 0.0;
 
-    for (int i = 0; fabs(a) >= e - DBL_EPSILON; i++)
+    for (int i = 0; fabs(pow(3,x)-result) >= e - DBL_EPSILON; i++)
     {
         result += a;
         a *= getCoef(x, i);
@@ -115,4 +116,16 @@ void checkH(const double a, const double b, const double h)
         printf("Ошибка: неверный шаг h\n");
         exit(1);
     }
+}
+
+void ABH(const double a, const double b, const double h, const double e)
+{
+   for (double x = a; x <= b + DBL_EPSILON; x += h)
+    {
+        double y = pow(3.0, x);
+        double s = sumE(e, x);
+
+
+    printf("| %7.4lf | %7.4lf | %7.4lf |\n", x, y, s);
+    } 
 }
